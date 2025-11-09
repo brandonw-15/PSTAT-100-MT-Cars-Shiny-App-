@@ -1,0 +1,149 @@
+---
+title: 'Mini Project 2'
+subtitle: "PSTAT100: Data Science Concepts and Analysis" 
+
+author: "Instructor: Ali Abuzaid"
+format: 
+ pdf:
+    code-fold: true
+    code-line-numbers: true
+    code-copy: true
+    code-tools: true
+    self-contained: true
+    toc: false
+    toc-location: left
+    number-sections: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message =  FALSE)
+knitr::opts_chunk$set(warning =  FALSE)
+knitr::opts_chunk$set(error =  FALSE)
+bfcolor <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("\\textcolor{%s}{\\textbf{%s}}", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'><b>%s</b></span>", color, x)
+  } else x
+}
+```
+
+
+:::callout
+<div style="text-align: center">
+<span style="color: blue;"> **STUDENT NAME **</span> 
+</div>
+- Brandon Wong II    (wong976)
+- Shalabh Kapoor    (skapoor)
+
+:::
+
+:::{.callout-tip}
+# Instructions
+
+* This mini project is designed to give you practical experience with real-world data using R and Shiny. You’ll create an interactive web application that allows users to explore and visualize a dataset.
+
+* Work in groups of **2 students** from the same discussion section.
+* Individual submissions will not be accepted.
+
+* * Please use the provided `MP 2.qmd` file to type your Documentation and Presentation and submit it as a PDF file. You can utilize `RStudio`for this purpose. For guidance, refer to the [Tutorial: Hello, Quarto](https://quarto.org/docs/get-started/hello/rstudio.html)).
+
+
+* Please submit a `.zip` file that includes:
+
+Your `app.R` file (fully working Shiny app).
+
+A short project report (PDF).
+
+
+**Reminder**: If your app fails to open or the .zip is incorrect, you will receive a score of **ZERO**. Test everything before submission.
+
+:::
+
+:::{.callout-caution}
+# Due Date
+**Due Date:** Sunday, June 1, 2025, 11:59 PM
+:::
+
+
+
+# Documentation and Presentation
+
+
+```{r}
+data(mtcars)
+head(mtcars)
+
+summary(mtcars)
+str(mtcars)
+sum(is.na(mtcars))
+```
+
+The mtcars dataset does not have any missing values nor any outliers based on the summary statistics. We can also see that each variable is a numerical variable which means that none of our variables will be unable to be used for scatterplots, boxplots, or histograms. 
+
+## App Purpose
+
+The purpose of our app is to allow users to interactively explore and visualize the data in the mtcars dataset. Our app provides the opportunity for users to select between different various plot types (scatterplots, histograms, boxplots) with different data filters such as sample size selection and a range filter on the X variable. Through this, users can visualize the different relationships between the variables as well as locate any patterns in the data without writing any R code.
+
+## How it Works
+
+**Plot Selection:** Our app offers the ability for users to select which type of plot they want. This is the first option in our sidebar and it is titled "Select Plot Type:" The default plot type is the scatterplot, however, when you click the drop down menu, you can choose from the other two plot types, histogram and boxplot.
+
+**Variable Selection:** Our app also allows users to choose which variable they would like plotted. For scatterplots, we have implemented the ability to choose two different variables, one for the X-axis and another for the Y-axis, for better visualization of the relationship between two variables. For the boxplot and histograms, it is only necessary to have one variable in order to visualize the distribution of the variables. 
+
+**Sample Control:** There is also a simple slider which allows users to set the size of the sample, from 1 to all 32 rows of our dataset. This feature also goes further in that we also provide a checkbox labelled as "Randomize Sample?" which when checked on, randomizes the sampled data displayed in the plot. We figured this would be a nice feature to add as if left with just the Sample Size slider, then moving the slider down will result in only having the first couple of rows in the dataset as opposed to a random selection of data from the dataset.
+
+**Filtering:** Below the "Randomize Sample?" checkbox, there is another slider. This is a dynamic slider which allows for the user to dynamically filter by specific value ranges for the selected X-variable. This allows users to look at different patterns within a certain range of the X-variable. 
+
+**Outputs:** Our shiny app displays two outputs. The first is the most obvious, it displays the plot based on the user selected inputs. The second is that it provides summary statistics based on the selected variable(s) and filters chosen by the user.
+
+## Insights
+ 
+One key insight we found is that there is a clear trade-off between a car’s power and its fuel efficiency within the mtcars dataset. As seen below, variables such as horsepower, displacement, and weight all show a negative correlation with miles per gallon. What this tells us is that more powerful and heavy cars tend to be less fuel efficient than less powerful and lighter ones. Further showing this, the analysis on engine type vs. performance variables shows that V-type engines, which offer greater horsepower and faster acceleration, tend to have lower fuel efficiency compared to cars with straight engines (lower horsepower and slower acceleration).
+
+**Negatively Correlated with MPG:**
+
+DISP: From the MPG vs. Disp, we can see a trend that shows a negative correlation, where as the displacement decreases then the MPG increases. Considering that displacement gives an idea for the amount of power an engine can generate, this makes sense as more powerful cars tend to be less fuel efficient than less powerful cars. 
+
+HP (gross horsepower): From MPG vs. HP, we can also see a negatively correlated trend. Just like for Displacement, a higher HP likely means the car has more power, which makes it less fuel efficient than a car with a smaller hp (or power).
+
+WT (weight, per 1000 lbs):  Looking at the MPG vs. WT plot, we can see the negatively correlated trend. This also makes sense as the higher the weight, the more power is needed to maintain speed, making the car less fuel efficient. 
+
+**Impact of a car's Engine type on Performance:**
+
+Looking at the plots of a car's engine type vs. the various things that affect a car's performance, such as mpg, hp, and qsec (acceleration), we have found that:
+
+Cars with V-shaped engines typically have a faster qsec time, higher average horsepower, but lower mpg. This suggests to us that V-type engines prioritize power and speed over fuel efficiency compared to the slower, more fuel-efficient straight engines. With further research, we find that V-type engines likely belong to sports/muscle cars like Mustangs/Hellcats whereas straight engines belong to more economy cars like Honda Civics/Odysseys. 
+
+
+**Outlier Consideration:**
+
+MPG: This variable seems to have an outlier at about 34 mpg. However, this outlier is not that far from the top whisker, so it likely is not an influential point of MPG. 
+
+HP: HP has an outlier at 335 gross horsepower. This outlier is further away from the top whisker than the outlier in the MPG suggesting that this outlier potentially could be an influential point and may need to be removed.
+
+QSEC: There appears to be an outlier in this variable at about 23 sec (quarter mile time). Despite how far away it looks in the graph, it is actually only about 2 seconds of difference from the top whiskey, which is not that large of a distance for an outlier. This suggests that this may not be an influential point, despite its appearance on the boxplot. 
+
+
+ 
+## Reflections
+
+**Challenges:**
+One of the first challenges we faced in developing the app was figuring out the syntax for the different functions. For the ui section, you can choose between various different functions such as “page_sidebar,” “fluidPage,” “page_navbar”, etc. Each of these functions has their own syntax that you will need to slightly change in order to fit what you have in one into another. Since we weren’t sure which one would fit what we wanted to do the best we tried to mess around with each of them. However, combining that with the fact we never developed in Shiny before, we struggled to actually get it running since how we were to add the widgets for each function was different. Eventually, we decided to just choose “page_sidebar” and started developing the app using that and foregoing learning the syntax for the other functions. 
+
+Another challenge we faced was making it so that the scatterplot could accept two variables, an x and y variable, without making the boxplot and histogram also accept having two variables. After enough searching around on the Shiny website, we found that we could use “conditionalPanel” which makes it so we can have a panel that is displayed depending on whether a condition is met or not. In our case, the condition was whether the inputted plot type was a scatterplot or not. If it was a scatterplot, it would give the option to have an X and Y variable input option, any other plot would only give one input option for X. 
+
+Some more examples include being able to change the sample size (random or not) and having the filter slider dynamically change depending on the sample size selected, as well as how to get our “Randomize Sample?” feature to actually randomize the sample selected. 
+
+Overall, the challenges we faced were very technical, based on the fact that we had not developed in Shiny before and thereby had to learn Shiny from the ground up.
+
+
+**Team Collaboration:**
+
+Instead of assigning specific tasks, we both decided to work on our own version of the app since we both needed to learn the syntax and how Shiny works overall. As such, we instead shared our findings with each other, including things like how to implement the different widgets, what the different functions do and their syntax, etc. 
+
+After we had a general layout of how we wanted our Shiny app to look, we then started to divide up the work. For instance, Shalabh took on developing the Sample Size slider and the randomize feature, whereas Brandon implemented the conditionalPanel feature and then the range slider once Shalabh finished the Sample Size slider. 
+
+**Takeaways:**
+
+Once we understood the fundamental portions of a Shiny app, development was fairly straightforward. This is a very good tool for data visualization that can be altered dynamically with app-based filters, meaning code does not need to be rewritten when changes need to be made. On top of this, it made us aware of the importance of pre-planning what we wanted to do. What I mean by this is we needed to have the foresight to first: know what widgets and features we needed our app to have in order for us to develop the ui and server; and second: know which kind of plots can take in certain kinds of variables and how many variables they can take. This was a very important thing to takeaway as having foresight is very important when developing anything. This project not only gave us the valuable experience of working with the Shiny app and its development, but also gave us an opportunity to work as a pair and experience how to distribute work, share ideas, and solve problems we faced together. 
+
